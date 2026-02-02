@@ -1,39 +1,89 @@
-<!--
-    Author: Hitarth Singh & Kerim Kochekov
-    Project: Museum Imaginarium
-    Description: Greeting page
--->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="css/styles.css">
-  <link href='https://fonts.googleapis.com/css?family=Amatic SC' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <title>Museum Imaginarium</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Amatic+SC|Poppins:300,400,500" rel="stylesheet">
+
   <style>
-    .multicolortext {
-      background-image: linear-gradient(to left, violet, indigo, green, blue, rgb(49, 49, 11), orange, red);
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #startScreen {
+      background: rgba(255, 255, 255, 0.95);
+      width: 420px;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Amatic SC', cursive;
+      font-size: 56px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      background-image: linear-gradient(to right, #6a11cb, #2575fc);
       -webkit-background-clip: text;
-      -moz-background-clip: text;
       background-clip: text;
       color: transparent;
     }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+    }
+
+    .image-container {
+      margin-top: 30px;
+    }
+
+    .image-container img {
+      width: 140px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
   </style>
 </head>
+
 <body>
-<div id="startScreen">
-  <div>
+  <div id="startScreen">
     <h1>Museum Imaginarium</h1>
+    <div class="subtitle">Enter something that inspires you to begin the experience</div>
+
+    <input type="text" id="fname" name="fname" placeholder="Your imagination">
+
+    <div class="image-container">
+      <img src="assets/museum.png" alt="Museum">
+    </div>
   </div>
-  <div>
-    <p id = "team"> Prepared by Team 8:<br/><u>Hitarth Singh & Kerim Kochekov</u></p>
-    <p>During the game press <b>R</b> to restart the game.</p>
-    <p>Write your desired input below and press <b>ENTER</b> to see the 
-    <b class="multicolortext">MAGIC</b>.</p>
-  </div>
-  <div>
-    <input type="text" id="fname" name="fname">
-  <div>
-  <img src="assets/mn29.png" alt="Minion Ghost">
-</div>
+
   <script src="js/starter.js"></script>
 </body>
 </html>

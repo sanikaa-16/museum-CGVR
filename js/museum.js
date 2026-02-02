@@ -10,6 +10,7 @@
 var canvas, renderer, scene, camera, controls, room, points, player; 
 var raycaster, pointer, drop_sphere; 
 var cameraLight, pointLight, ambientLight, spotLightList;
+var audioManager, interactionManager;
 
 spotLightList = [];
 var CM = 100; // CM is unit equal to 100 pixels. Basically it can be used for scaling the whole scene
@@ -66,10 +67,18 @@ function init() {
     renderer.setSize( window.innerWidth, window.innerHeight );
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-    createScene();
     
+    // Initialize raycaster and pointer BEFORE createScene
     raycaster = new THREE.Raycaster();
     pointer = new THREE.Vector2();
+    
+    // Initialize audio manager
+    audioManager = new AudioManager();
+    
+    // Initialize interaction manager BEFORE createScene
+    interactionManager = new InteractionManager(scene, camera, raycaster, pointer);
+    
+    createScene();
 
     addTrackballControls();
 
@@ -253,6 +262,17 @@ function createScene(){
         var ph_ob = new PhotoFrame(ph.width / ratio, ph.height / ratio, ph.position, ph.rotation, ph.url);
         ph.Object = ph_ob;
         scene.add(ph_ob.object);
+        
+        // Register interactive object with interaction manager
+        // Register the picture box mesh directly for raycast detection
+        const artworkData = {
+            name: ph_name,
+            url: ph.url,
+            artist: "Museum Collection",
+            year: new Date().getFullYear(),
+            description: `A beautiful artwork from the Museum Imaginarium collection. Explore and enjoy!`
+        };
+        interactionManager.registerInteractiveObject(ph_ob.box, artworkData);
     }
 
     window.addEventListener(
@@ -267,6 +287,7 @@ function createScene(){
             }
             if (event.isComposing || event.keyCode === 38) {
                 player.move_forward(true);
+                audioManager.startWalking();
                 return;
             }
             if (event.isComposing || event.keyCode === 39) {
@@ -275,6 +296,7 @@ function createScene(){
             }
             if (event.isComposing || event.keyCode === 40) {
                 player.move_forward(true, -1);
+                audioManager.startWalking();
                 return;
             }
             if (event.isComposing || event.keyCode === 85) {
@@ -296,6 +318,7 @@ function createScene(){
             }
             if (event.isComposing || event.keyCode === 38) {
                 player.move_forward(false);
+                audioManager.stopWalking();
                 return;
             }
             if (event.isComposing || event.keyCode === 39) {
@@ -304,6 +327,7 @@ function createScene(){
             }
             if (event.isComposing || event.keyCode === 40) {
                 player.move_forward(false);
+                audioManager.stopWalking();
                 return;
             }
             if (event.isComposing || event.keyCode === 85) {

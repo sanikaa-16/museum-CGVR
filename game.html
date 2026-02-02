@@ -13,6 +13,15 @@
         <canvas id="mainCanvas"></canvas>
         <div id="error"></div>
         
+        <!-- Info Panel for Interactive Objects -->
+        <div id="infoPanelContainer" class="info-panel-overlay">
+        </div>
+        
+        <!-- Interaction Hint -->
+        <div id="interactionHint" class="interaction-hint">
+            💡 Click on paintings to learn more
+        </div>
+        
         <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
         <script src="js/build.three.js"></script>    
         <script src="js/gltx.js"></script>
@@ -39,6 +48,8 @@
         }            
             
     </script>
+        <script src="js/AudioManager.js"></script>
+        <script src="js/InteractionManager.js"></script>
         <script src="js/PhotoFrame.js"></script>
         <script src="js/Player.js"></script>
         <script src="js/ObjectLoader.js"></script>
